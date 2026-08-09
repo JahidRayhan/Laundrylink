@@ -1,0 +1,36 @@
+name: laundrylink_mobile
+description: "LaundryLink - customer & delivery partner app (Flutter, Android & iOS)"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.6
+
+  # State management (per SRS Section 9: Flutter state management = Riverpod)
+  flutter_riverpod: ^2.5.1
+
+  # Networking
+  dio: ^5.4.3+1
+
+  # Token persistence (Keychain on iOS, EncryptedSharedPreferences on Android)
+  flutter_secure_storage: ^9.2.2
+
+  # Fonts matching the web dashboard's design tokens (Space Grotesk / Inter)
+  google_fonts: ^6.2.1
+
+  # Date/currency formatting
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
