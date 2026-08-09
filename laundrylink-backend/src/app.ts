@@ -8,7 +8,27 @@ import { errorHandler, notFound } from "./middleware/errorHandler";
 const app: Application = express();
 
 app.use(helmet());
-app.use(cors());
+
+// Allow only the origins listed in the CORS env var (comma-separated),
+// e.g. CORS=https://laundrylinkaapp.netlify.app,http://localhost:5173
+// Requests with no origin (mobile apps, curl, Postman) are always allowed.
+const allowedOrigins = (process.env.CORS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+  })
+);
+
 app.use(express.json());
 app.use(morgan(process.env.NODE_ENV === "development" ? "dev" : "combined"));
 
