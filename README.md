@@ -4,7 +4,7 @@ A cross-platform laundry marketplace that connects customers with independent la
 
 Unlike traditional single-business laundry management tools, LaundryLink is a **marketplace**: multiple laundry shops register independently, manage their own services and pricing, and receive orders from customers — while the platform coordinates delivery and verification.
 
-#URL:(https://laundrylinkaapp.netlify.app/)
+#URL:  https://laundrylinkaapp.netlify.app/
 
 ## Table of Contents
 
