@@ -10,6 +10,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
+    "moduleResolution": "node16",
     "declaration": false,
     "sourceMap": true,
     "noImplicitAny": true,
