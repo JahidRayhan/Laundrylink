@@ -7,28 +7,14 @@ import { errorHandler, notFound } from "./middleware/errorHandler";
 
 const app: Application = express();
 
-app.use(helmet());
-
-// Allow only the origins listed in the CORS env var (comma-separated),
-// e.g. CORS=https://laundrylinkaapp.netlify.app,http://localhost:5173
-// Requests with no origin (mobile apps, curl, Postman) are always allowed.
-const allowedOrigins = (process.env.CORS || "")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-  })
-);
-
+// crossOriginResourcePolicy must be relaxed to "cross-origin" here - helmet's
+// default ("same-origin") silently blocks the browser from reading API
+// responses when the frontend (Netlify) and backend (Render) are on
+// different origins, independent of the cors() middleware below being
+// correctly configured. This is a different browser mechanism than CORS
+// and easy to miss even when CORS itself is fine.
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(cors());
 app.use(express.json());
 app.use(morgan(process.env.NODE_ENV === "development" ? "dev" : "combined"));
 
